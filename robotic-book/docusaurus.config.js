@@ -1,4 +1,6 @@
 // @ts-check
+// Note: type annotations allow type checking and IDEs autocompletion
+
 const lightCodeTheme = require('prism-react-renderer').themes.github;
 const darkCodeTheme = require('prism-react-renderer').themes.dracula;
 
@@ -6,17 +8,24 @@ const darkCodeTheme = require('prism-react-renderer').themes.dracula;
 const config = {
   title: 'UVBook - Robotics, AI, and VLA Systems',
   tagline: 'A comprehensive guide to modern robotics and vision-language-action systems',
+  favicon: 'img/favicon.ico',
 
-  // ✅ IMPORTANT
-  url: 'https://uv-book-hackathon-1.vercel.app',
+  // Set the production url of your site here
+  url: 'https://uvbook-new-vkri.vercel.app/',
+  // Set the /<baseUrl>/ pathname under which your site is served
+  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  // GitHub pages deployment config.
+  // If you aren't using GitHub pages, you don't need these.
+  organizationName: 'uvbook-new-vkri', // Usually your GitHub org/user name.
+  projectName: 'UVBOOK-NEW', // Usually your repo name.
 
-  // ✅ FIXED (absolute paths)
-  favicon: '/img/favicon.ico',
-
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
+  // Even if you don't use internalization, you can use this field to set useful
+  // metadata like html lang. For example, if your site is Chinese, you may want
+  // to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -25,51 +34,93 @@ const config = {
   presets: [
     [
       'classic',
-      {
+      /** @type {import('@docusaurus/preset-classic').Options} */
+      ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
+          // Please change this to your repo.
+          // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/HarisIzhar/UV-BOOK-HACKATHON1/tree/main/',
+            'https://github.com/HarisIzhar/UVBOOK-NEW',
         },
-        blog: false,
+        blog: false, // Disable blog for book project
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
-      },
+      }),
     ],
   ],
 
-  themeConfig: {
-    navbar: {
-      logo: {
-        alt: 'UVBook Logo',
-        src: '/img/logo.svg', // ✅ FIXED
+  themeConfig:
+    /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
+    ({
+      // Replace with your project's social card
+      image: 'img/docusaurus-social-card.jpg',
+      navbar: {
+        logo: {
+          alt: 'UVBook Logo',
+          src: 'img/logo.svg',
+        },
+        items: [
+          {
+            type: 'docSidebar',
+            sidebarId: 'tutorialSidebar',
+            position: 'left',
+            label: 'Book',
+          },
+          {
+            href: 'https://github.com/HarisIzhar/UVBOOK-NEW/tree/main',
+            label: 'GitHub',
+            position: 'right',
+          },
+        ],
       },
-      items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
-          position: 'left',
-          label: 'Book',
-        },
-        {
-          href: 'https://github.com/HarisIzhar/UV-BOOK-HACKATHON1',
-          label: 'GitHub',
-          position: 'right',
-        },
-      ],
-    },
-
-    footer: {
-      style: 'dark',
-      copyright: `Copyright © ${new Date().getFullYear()} Haris`,
-    },
-
-    prism: {
-      theme: lightCodeTheme,
-      darkTheme: darkCodeTheme,
-    },
-  },
+      footer: {
+        style: 'dark',
+        links: [
+          {
+            title: 'Docs',
+            items: [
+              {
+                label: 'Introduction',
+                to: '/docs/intro',
+              },
+            ],
+          },
+          {
+            title: 'Community',
+            items: [
+              {
+                label: 'Stack Overflow',
+                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+              },
+              {
+                label: 'Discord',
+                href: 'https://discordapp.com/invite/docusaurus',
+              },
+              {
+                label: 'Twitter',
+                href: 'https://twitter.com/docusaurus',
+              },
+            ],
+          },
+          {
+            title: 'More',
+            items: [
+              {
+                label: 'GitHub',
+                href: 'https://github.com/HarisIzhar/UVBOOK-NEW/tree/main',
+              },
+            ],
+          },
+        ],
+        copyright: `Copyrights Haris`,
+      },
+      prism: {
+        theme: lightCodeTheme,
+        darkTheme: darkCodeTheme,
+      },
+    }),
 };
 
 module.exports = config;
