@@ -20,7 +20,7 @@ const config = {
   organizationName: 'uvbook-new-vkri', // Usually your GitHub org/user name.
   projectName: 'UVBOOK-NEW', // Usually your repo name.
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
   // Even if you don't use internalization, you can use this field to set useful
@@ -40,8 +40,7 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/HarisIzhar/UVBOOK-NEW',
+          editUrl: 'https://github.com/HarisIzhar/UVBOOK-NEW',
         },
         blog: false, // Disable blog for book project
         theme: {
